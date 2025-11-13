@@ -1,0 +1,178 @@
+:root{
+  --bg: #f4f6f8;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --text: #111827;
+  --primary: #0b5cff;
+  --danger: #e11d48;
+  --shadow: 0 6px 18px rgba(15,23,42,0.08);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.4;
+}
+
+.container{
+  max-width:1100px;
+  margin:0 auto;
+  padding:20px;
+}
+
+/* Header */
+.site-header{
+  background:linear-gradient(90deg, #0b63ff, #0d47b0);
+  color:white;
+  padding:14px 0;
+  box-shadow: 0 3px 8px rgba(11,67,179,0.12);
+  position:sticky;
+  top:0;
+  z-index:30;
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between}
+.header-inner h1{font-size:20px;margin:0}
+.header-actions{display:flex;align-items:center;gap:12px}
+
+/* Toggle */
+.toggle{display:flex;align-items:center;gap:8px;font-size:14px}
+.toggle input{width:18px;height:18px}
+
+/* Grid */
+.main-grid{
+  display:grid;
+  grid-template-columns: 360px 1fr;
+  gap:20px;
+  margin-top:20px;
+}
+@media (max-width:900px){
+  .main-grid{grid-template-columns:1fr}
+}
+
+/* Cards */
+.card{
+  background:var(--card);
+  border-radius:12px;
+  padding:18px;
+  box-shadow:var(--shadow);
+  transition:transform .14s ease, box-shadow .14s ease;
+}
+.card h2{margin:0 0 12px 0}
+
+/* Form fields */
+.field{margin-bottom:12px}
+.field label{display:block;font-weight:600;margin-bottom:6px}
+.field input[type="text"],
+.field input[type="number"],
+.field input[type="search"]{
+  width:100%;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid #e6e9ee;
+  background:transparent;
+  font-size:14px;
+}
+.radio-row{display:flex;flex-direction:column;gap:6px}
+.field .hint{font-size:12px;color:var(--muted);margin-top:6px}
+
+/* Buttons */
+.btn{
+  display:inline-block;
+  padding:10px 14px;
+  border-radius:8px;
+  border:1px solid transparent;
+  cursor:pointer;
+  background:#f3f4f6;
+  color:var(--text);
+  font-weight:600;
+}
+.btn.primary{background:var(--primary); color:white; border-color:rgba(11,92,255,0.9)}
+.btn.danger{background:var(--danger); color:white}
+.actions-row{display:flex;gap:10px;justify-content:flex-end}
+.controls{display:flex;gap:8px;align-items:center}
+
+/* Table */
+.list-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.table-wrap{overflow:auto;max-height:360px;padding-right:6px}
+.table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:680px;
+}
+.table thead th{
+  text-align:left;
+  padding:10px 12px;
+  background:#0f1724;
+  color:white;
+  position:sticky;
+  top:0;
+  z-index:1;
+  font-size:13px;
+}
+.table tbody td{
+  padding:10px 12px;
+  border-bottom:1px solid #eef2f7;
+  font-size:14px;
+}
+.table tbody tr:hover{background:#fbfdff}
+
+/* Empty */
+.empty-message{color:var(--muted);padding:12px 0}
+
+/* Modal */
+.modal{
+  position:fixed;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background:rgba(2,6,23,0.4);
+  z-index:60;
+  padding:18px;
+}
+.modal[aria-hidden="false"]{display:flex}
+.modal-panel{
+  background:var(--card);
+  border-radius:12px;
+  max-width:520px;
+  width:100%;
+  padding:18px;
+  box-shadow:0 12px 30px rgba(2,6,23,0.35);
+}
+.modal-body{margin:12px 0 18px 0}
+
+/* Toasts */
+.toast-container{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  z-index:120;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.toast{
+  min-width:220px;
+  padding:10px 12px;
+  border-radius:8px;
+  color:white;
+  box-shadow:0 6px 18px rgba(2,6,23,0.25);
+  font-weight:600;
+  animation:pop .16s ease;
+}
+.toast.success{background:#16a34a}
+.toast.info{background:#0b5cff}
+.toast.warn{background:#f59e0b}
+.toast.error{background:#ef4444}
+@keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+
+@media (max-width:640px){
+  .table{min-width:unset}
+  .header-inner h1{font-size:16px}
+}

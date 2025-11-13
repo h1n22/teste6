@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sistema de Estacionamento — Projeto</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner container">
+      <h1>Sistema de Estacionamento</h1>
+      <div class="header-actions">
+        <label class="toggle">
+          <input id="themeToggle" type="checkbox" />
+          <span>Modo Escuro</span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <!-- FORM -->
+    <section class="card form-card">
+      <h2>Registrar Veículo</h2>
+      <form id="vehicleForm" novalidate>
+        <div class="field">
+          <label for="vehicleName">Nome / Modelo</label>
+          <input id="vehicleName" name="vehicleName" type="text" placeholder="Ex: Fusca 1977" required />
+        </div>
+
+        <div class="field">
+          <label for="plate">Placa</label>
+          <input id="plate" name="plate" type="text" placeholder="Ex: ABC1A23" required />
+        </div>
+
+        <div class="field">
+          <label for="spot">Vaga (opcional)</label>
+          <input id="spot" name="spot" type="text" placeholder="Ex: A12" />
+        </div>
+
+        <div class="field">
+          <label for="hourlyRate">Preço por Hora (R$)</label>
+          <input id="hourlyRate" name="hourlyRate" type="number" step="0.01" min="0" placeholder="Ex: 5.00" required />
+        </div>
+
+        <div class="field">
+          <label>Modo de cobrança</label>
+          <div class="radio-row">
+            <label><input type="radio" name="billingMode" value="per_minute" checked> Cobrança por minuto (precisa exata)</label>
+            <label><input type="radio" name="billingMode" value="hour_round_up"> Cobrar por hora cheia (arredonda para cima)</label>
+          </div>
+          <small class="hint">Escolha se quer cobrar por minuto (valor proporcional) ou sempre pela próxima hora cheia.</small>
+        </div>
+
+        <div class="actions-row">
+          <button class="btn primary" type="submit">Registrar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- LISTAGEM -->
+    <section class="card list-card">
+      <div class="list-header">
+        <h2>Veículos Estacionados</h2>
+        <div class="controls">
+          <input id="searchInput" type="search" placeholder="Buscar por placa, nome ou vaga..." />
+          <button id="exportHistoryBtn" class="btn">Exportar CSV</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="vehicleTable" class="table">
+          <thead>
+            <tr>
+              <th>Veículo</th>
+              <th>Placa</th>
+              <th>Vaga</th>
+              <th>Entrada</th>
+              <th>Tempo</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- dinâmico -->
+          </tbody>
+        </table>
+        <p id="emptyVehicles" class="empty-message">Nenhum veículo estacionado.</p>
+      </div>
+
+      <hr />
+
+      <h3>Histórico</h3>
+      <div class="table-wrap">
+        <table id="historyTable" class="table">
+          <thead>
+            <tr>
+              <th>Veículo</th>
+              <th>Placa</th>
+              <th>Vaga</th>
+              <th>Horas</th>
+              <th>Valor (R$)</th>
+              <th>Entrada</th>
+              <th>Saída</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- dinâmico -->
+          </tbody>
+        </table>
+        <p id="emptyHistory" class="empty-message">Ainda não há histórico.</p>
+      </div>
+
+      <div class="controls-row">
+        <button id="clearHistoryBtn" class="btn danger">Limpar Histórico</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal saída / confirm genérico -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h3 id="modalTitle">Confirmar</h3>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-actions">
+        <button id="modalConfirm" class="btn primary">Confirmar</button>
+        <button id="modalCancel" class="btn">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
